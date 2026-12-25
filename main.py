@@ -16,12 +16,17 @@ LINE = (
 )
 
 
+def validate(line: str) -> None:
+    """Guard the brief: one line, under 160 chars, mug at 3pm begging."""
+    assert "\n" not in line and "\r" not in line, "entry must be one line"
+    assert 1 <= len(line) < 160, f"entry is {len(line)} chars, limit is under 160"
+    assert line.strip() == line and line, "entry must be non-empty, no edge spaces"
+    assert not (line[0] in "\"'" and line[-1] in "\"'"), "no wrapping quotes"
+    assert "mug" in line and "3pm" in line and "coffee" in line, "on subject"
+
+
 def main() -> None:
-    assert "\n" not in LINE and "\r" not in LINE, "entry must be one line"
-    assert 1 <= len(LINE) < 160, f"entry is {len(LINE)} chars, limit is under 160"
-    assert LINE.strip() == LINE and LINE, "entry must be non-empty, no edge spaces"
-    assert not (LINE[0] in "\"'" and LINE[-1] in "\"'"), "no wrapping quotes"
-    assert "mug" in LINE and "3pm" in LINE and "coffee" in LINE, "on subject"
+    validate(LINE)
 
     try:
         os.makedirs("/output", exist_ok=True)
